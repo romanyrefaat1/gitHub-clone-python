@@ -1,6 +1,6 @@
 from pathlib import Path
 from static_vars import JIT_FOLDER_NAME
-from helpers.update_index import update_index
+from helpers.index_file import update_index
 
 def cmd_init():
     try:

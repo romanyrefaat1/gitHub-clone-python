@@ -4,7 +4,7 @@ import json
 from helpers.hash import get_multiple_hashes
 import static_vars
 from helpers.objects.create_new_obj import create_multiple_new_blob
-from helpers.get_tracked_files import get_tracked_files
+from helpers.get_files_that_can_be_tracked import get_files_that_can_be_tracked
 
 
 def add_multiple_to_index(type, files_paths):
@@ -35,7 +35,7 @@ def cmd_add(files_paths):
         if len(files_paths) > 1:
             print("Error 'add .' can't have more than 1 argument when . exists")
             return
-        files_paths = get_tracked_files()
+        files_paths = get_files_that_can_be_tracked()
 
     
     index_path = Path(static_vars.JIT_FOLDER_NAME) / "index.json"

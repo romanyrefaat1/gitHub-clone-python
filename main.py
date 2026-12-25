@@ -1,5 +1,5 @@
 import argparse
-from main_actions import init, add, commit
+from main_actions import init, add, commit, status
 
 def cmd():
     parser = argparse.ArgumentParser("Git clone")
@@ -18,6 +18,9 @@ def cmd():
     commit_parser = subparsers.add_parser("commit")
     commit_parser.add_argument("-m", required=True, dest="message")
 
+    #status # no arguments for now
+    status_parser = subparsers.add_parser("status")
+
     args = parser.parse_args()
 
     match args.command:
@@ -31,6 +34,8 @@ def cmd():
             add.cmd_add(args.files)
         case "commit":
             commit.cmd_commit(args.message)
+        case "status":
+            status.cmd_status()
 
 
 cmd()

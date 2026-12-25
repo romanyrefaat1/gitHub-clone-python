@@ -2,7 +2,7 @@ import static_vars
 from pathlib import Path
 from datetime import datetime, timezone
 from helpers.objects.create_new_obj import create_new_obj, create_new_tree
-from helpers.update_index import update_index
+from helpers.index_file import update_index
 import json
 
 def cmd_commit(message: str):

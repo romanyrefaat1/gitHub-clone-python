@@ -1,6 +1,7 @@
 from hashlib import sha1
+from pathlib import Path
 
-def hash_sha_1(type: str, file_path: str="", file_data=None):
+def hash_sha_1(type: str, file_path: str | Path="", file_data=None):
     if (file_data):
         h1 = sha1(f"{type} \0{file_data}".encode("utf-8"))
         return h1.hexdigest()

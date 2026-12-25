@@ -4,6 +4,11 @@
     "parent_commit": "639e456da4cd0956c4eef086f5995a57d918dde7",
     "author": null,
     "timestamp": 1798206508.145461,
-    "changes": {},
+    "changes": {
+        "test.md": "98ddaef9b39d4ab57ee115fdecb83fbbc5d15b2f",
+        "run_command": "f90824c6c5653fd22e630c08e6b84cba5a0ea93e",
+        "subfolder/test-sub.md": "6951af7b0313a04f4d138ae039bb61cb76233d04",
+        "jitignore": "889eee4ba677012a3e58b792748adcfce1bc1202"
+    },
     "message": null
 }

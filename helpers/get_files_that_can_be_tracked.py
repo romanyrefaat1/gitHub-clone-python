@@ -1,28 +1,7 @@
 
 import static_vars
 from pathlib import Path
-
-
-def get_all_files_under_folder(folder_path: Path) -> list[Path]:
-    all_files = []
-
-    ignored_dirs = {
-        ".git",
-        static_vars.JIT_FOLDER_NAME
-    }
-
-    for path in folder_path.iterdir():
-        if path.is_file():
-            all_files.append(path)
-
-        elif path.is_dir():
-            if path.name in ignored_dirs:
-                continue
-
-            all_files.extend(get_all_files_under_folder(path))
-
-    return all_files
-
+from helpers.get_all_files_under_folder import get_all_files_under_folder
 
 def parse_jitignore() -> list[dict]:
     rules = []
@@ -84,7 +63,7 @@ def should_ignore(path: Path, rules: list[dict]) -> bool:
     return False
 
 
-def get_tracked_files() -> list[Path]:
+def get_files_that_can_be_tracked() -> list[Path]:
     files = get_all_files_under_folder(Path.cwd())
     rules = parse_jitignore()
 
