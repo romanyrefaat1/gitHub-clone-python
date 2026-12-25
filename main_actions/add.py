@@ -4,18 +4,25 @@ import json
 from helpers.hash import get_multiple_hashes
 import static_vars
 from helpers.objects.create_new_obj import create_multiple_new_blob
+from helpers.get_tracked_files import get_tracked_files
 
-def add_multiple_to_index(type, files_paths): #add multiple or 1
+
+def add_multiple_to_index(type, files_paths):
     index_path = Path(static_vars.JIT_FOLDER_NAME) / "index.json"
     hashes_to_add = get_multiple_hashes(type, files_paths)
+
+    # Convert Path keys to repository-relative strings
+    repo_root = Path.cwd().resolve()
+
+    hashes_to_add = {
+        Path(file_path).resolve().relative_to(repo_root).as_posix(): file_hash
+        for file_path, file_hash in hashes_to_add.items()
+    }
+
     with open(index_path, "r", encoding="utf-8") as file:
         curr_index_data = json.load(file)
 
-    # merge the changes without duplicates by:
-        # 1. create a tmp list containing both lists with duplicates
-        # 2. create a dictionary of that tmp list (dictionaries' keys are deduplicated automatically)
-        # 3. create a list of the dictionary again
-    # curr_index_data["changes"] = list(dict.fromkeys(curr_index_data["changes"] + hashes_to_add))
+    # Add or update staged files
     curr_index_data["changes"].update(hashes_to_add)
 
     with open(index_path, "w", encoding="utf-8") as file:
@@ -23,6 +30,14 @@ def add_multiple_to_index(type, files_paths): #add multiple or 1
 
 
 def cmd_add(files_paths):
+
+    if files_paths[0] == ".":
+        if len(files_paths) > 1:
+            print("Error 'add .' can't have more than 1 argument when . exists")
+            return
+        files_paths = get_tracked_files()
+
+    
     index_path = Path(static_vars.JIT_FOLDER_NAME) / "index.json"
     #1. create blobs for each file
     res = create_multiple_new_blob(files_paths)

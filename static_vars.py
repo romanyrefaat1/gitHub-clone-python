@@ -1,1 +1,3 @@
 JIT_FOLDER_NAME="jit"
+IS_KEEEP_HIDDEN=False
+JIT_IGNORE_NAME="jitignore"
